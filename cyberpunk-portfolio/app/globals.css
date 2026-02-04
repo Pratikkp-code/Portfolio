@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+:root {
+  --background: #000000;
+  --foreground: #00ff00;
+  --card: #0a0a0a;
+  --card-foreground: #00ff00;
+  --popover: #000000;
+  --popover-foreground: #00ff00;
+  --primary: #00ff00;
+  --primary-foreground: #000000;
+  --secondary: #00ffff;
+  --secondary-foreground: #000000;
+  --muted: #1a1a1a;
+  --muted-foreground: #666666;
+  --accent: #ff00ff;
+  --accent-foreground: #000000;
+  --destructive: #ff0066;
+  --destructive-foreground: #ff0066;
+  --border: #333333;
+  --input: #1a1a1a;
+  --ring: #00ff00;
+  --chart-1: #00ff00;
+  --chart-2: #00ffff;
+  --chart-3: #ff00ff;
+  --chart-4: #ffff00;
+  --chart-5: #ff00aa;
+  --radius: 0.625rem;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #00ff00;
+  --sidebar-primary: #00ff00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #00ffff;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #333333;
+  --sidebar-ring: #00ff00;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  --dark-background: var(--background);
+  --dark-foreground: var(--foreground);
+  --dark-card: var(--card);
+  --dark-card-foreground: var(--card-foreground);
+  --dark-popover: var(--popover);
+  --dark-popover-foreground: var(--popover-foreground);
+  --dark-primary: var(--primary);
+  --dark-primary-foreground: var(--primary-foreground);
+  --dark-secondary: var(--secondary);
+  --dark-secondary-foreground: var(--secondary-foreground);
+  --dark-muted: var(--muted);
+  --dark-muted-foreground: var(--muted-foreground);
+  --dark-accent: var(--accent);
+  --dark-accent-foreground: var(--accent-foreground);
+  --dark-destructive: var(--destructive);
+  --dark-destructive-foreground: var(--destructive-foreground);
+  --dark-border: var(--border);
+  --dark-input: var(--input);
+  --dark-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    @apply bg-background text-foreground;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .neon-glow {
+    @apply text-primary;
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  
+  .neon-cyan {
+    @apply text-secondary;
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  
+  .neon-magenta {
+    @apply text-accent;
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  
+  .glitch {
+    position: relative;
+  }
+  
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-glitch);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .glitch::before {
+    animation: glitch-1 0.3s infinite;
+    color: #00ffff;
+    z-index: -1;
+  }
+  
+  .glitch::after {
+    animation: glitch-2 0.3s infinite;
+    color: #ff00ff;
+    z-index: -2;
+  }
+  
+  @keyframes glitch-1 {
+    0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, -2px); }
+    20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, 2px); }
+    40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, 2px); }
+    60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, -2px); }
+    80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, -2px); }
+    100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, 2px); }
+  }
+  
+  @keyframes glitch-2 {
+    0% { clip-path: inset(27% 0 58% 0); transform: translate(2px, -2px); }
+    20% { clip-path: inset(74% 0 58% 0); transform: translate(-2px, 2px); }
+    40% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 2px); }
+    60% { clip-path: inset(21% 0 58% 0); transform: translate(-2px, 2px); }
+    80% { clip-path: inset(88% 0 11% 0); transform: translate(2px, -2px); }
+    100% { clip-path: inset(40% 0 59% 0); transform: translate(-2px, -2px); }
+  }
+  
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 0, 0.03),
+      rgba(0, 255, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+  }
+  
+  .glow-box {
+    @apply border border-primary bg-black/40;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.1);
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+  
+  .glassmorphism {
+    @apply bg-black/30 border border-primary/20;
+    backdrop-filter: blur(10px);
+  }
+}
